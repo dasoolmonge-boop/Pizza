@@ -1,4 +1,4 @@
-export const menuData = {
+const rawMenuData = {
   sets: [
     {
       id: "set-kushtug",
@@ -129,3 +129,14 @@ export const menuData = {
     { id: "roll-16", name: "Конверт с лососем", price: 410, description: "Фирменный конверт", image: "/assets/images/e5e78c34-c8c7-45a7-808f-a4dd13613d26.jpg" }
   ]
 };
+
+const base = import.meta.env.BASE_URL || '/';
+
+export const menuData = Object.keys(rawMenuData).reduce((acc, category) => {
+  acc[category] = rawMenuData[category].map(item => ({
+    ...item,
+    image: item.image ? `${base}${item.image.startsWith('/') ? item.image.slice(1) : item.image}` : item.image
+  }));
+  return acc;
+}, {});
+
